@@ -48,6 +48,11 @@ function toast(msg: string): void {
   document.body.append(el);
   setTimeout(() => el.remove(), 2400);
 }
+function flash(): void {
+  const el = html('<div class="flash"></div>');
+  document.body.append(el);
+  setTimeout(() => el.remove(), 700);
+}
 function confetti(): void {
   const bits = ['✨', '✅', '🙏', '💫', '🎯', '🌱', '—', '**', '##'];
   for (let i = 0; i < 36; i++) {
@@ -179,6 +184,7 @@ function answer(scene: Scene, r: Reply, root: HTMLElement): void {
   };
   root.append(result);
   if (r.level === 3) {
+    flash();
     confetti();
     toast(TOASTS[Math.floor(Math.random() * TOASTS.length)]!);
   }

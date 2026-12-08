@@ -174,3 +174,100 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .mascot { width: 64px; height: 64px; font-size: 42px; }
   .stats { flex-direction: row; margin-left: 0; }
 }
+
+/* ---------- MORE GRADIENTS. MORE FLASHING. ---------- */
+/* Flashes stay at or under 2 per second (photosensitivity limit is 3), and stop with reduced motion. */
+@property --hue { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@keyframes hue { to { --hue: 360deg; } }
+@keyframes slide { to { background-position: 400% 50%; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 3px #ff7a45, 0 0 24px #ff7a4588; }
+  33% { box-shadow: 0 0 0 3px #b47cff, 0 0 24px #b47cff88; }
+  66% { box-shadow: 0 0 0 3px #4cc9f0, 0 0 24px #4cc9f088; }
+}
+@keyframes flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, hsl(calc(20deg + var(--hue)) 100% 85% / 0.9), transparent 45%),
+    radial-gradient(circle at 85% 25%, hsl(calc(270deg + var(--hue)) 100% 85% / 0.9), transparent 40%),
+    radial-gradient(circle at 50% 100%, hsl(calc(190deg + var(--hue)) 100% 85% / 0.8), transparent 50%),
+    linear-gradient(135deg, #fff4e6, #f6ecff, #e8f7ff);
+  background-attachment: fixed;
+  animation: hue 12s linear infinite;
+}
+.uber, h1 .uber {
+  background: linear-gradient(90deg, #ff5f2e, #ffb800, #b47cff, #4cc9f0, #ff3d8b, #ff5f2e);
+  background-size: 400% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: slide 4s linear infinite;
+}
+.mascot {
+  background: conic-gradient(from var(--hue), #ffd6c2, #ffe98a, #e2d0ff, #c6efff, #ffd6c2);
+  animation: bob 3s ease-in-out infinite, hue 6s linear infinite;
+}
+.meter-fill {
+  background:
+    repeating-linear-gradient(45deg, #fff3 0 12px, transparent 12px 24px),
+    linear-gradient(90deg, #4cc9f0, #b47cff, #ff3d8b, #ff7a45, #ffb800, #4cc9f0);
+  background-size: 34px 34px, 400% 100%;
+  animation: slide 6s linear infinite;
+}
+.tab.on {
+  background: linear-gradient(90deg, #ff5f2e, #ff3d8b, #b47cff, #ff5f2e);
+  background-size: 300% 100%; animation: slide 5s linear infinite; box-shadow: 0 4px 0 #7a2b6a;
+}
+.scene, .result, .cert, .card, .translator {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(var(--hue), #ff7a45, #ffb800, #b47cff, #4cc9f0) border-box;
+}
+.option {
+  background: linear-gradient(135deg, #fff, #fff7f2 60%, #f5efff);
+}
+.option:hover {
+  background: linear-gradient(90deg, #ffe1d1, #fff3c4, #eadcff, #d9f3ff, #ffe1d1);
+  background-size: 300% 100%; animation: slide 2.5s linear infinite; border-color: #b47cff;
+}
+.bubble.them { background: linear-gradient(135deg, #f4ede4, #efe7f7); }
+.bubble.you.l3 {
+  background: linear-gradient(135deg, #fff1e8, #fff8d6, #f3eaff, #e6f7ff);
+  animation: glow 1.5s linear infinite;
+}
+.bubble.you.l3 .tag { color: #e0463c; animation: blink 1s step-end infinite; }
+.verdict.l3 {
+  background: linear-gradient(90deg, #ffd2bd, #fff0a8, #e3d2ff, #c9f0ff, #ffd2bd);
+  background-size: 300% 100%; animation: slide 3s linear infinite;
+}
+.next, .again {
+  background: linear-gradient(90deg, #ff5f2e, #ff3d8b, #b47cff, #ff3d8b, #ff5f2e);
+  background-size: 300% 100%; animation: slide 3s linear infinite; box-shadow: 0 5px 0 #8a2d5a;
+}
+.stats span { background: linear-gradient(135deg, #fff, #ffefe0); }
+.dot.now { animation: glow 1.5s linear infinite; }
+.grammar { background: linear-gradient(90deg, #fff6c8, #fffbe8 60%, #fff); }
+.rank {
+  background: linear-gradient(90deg, #ff5f2e, #ffb800, #b47cff, #4cc9f0, #ff5f2e);
+  background-size: 400% 100%; animation: slide 3s linear infinite, blink 1s step-end infinite;
+}
+.cert { border-image: linear-gradient(var(--hue), #ffb800, #ff3d8b, #4cc9f0) 1; }
+.translator.max .out {
+  background: linear-gradient(135deg, #ffe7da, #fff6c4, #eee0ff, #dcf4ff, #ffe7da);
+  background-size: 300% 300%; animation: slide 6s linear infinite, glow 1.5s linear infinite;
+}
+.translator.max .lvl-name { animation: blink 1s step-end infinite; color: #e0463c; }
+.toast {
+  background: linear-gradient(90deg, #ff5f2e, #ff3d8b, #b47cff, #4cc9f0);
+}
+.flash {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none;
+  background: radial-gradient(circle, #fff 0, #ffe36e 30%, #ff3d8b 65%, #b47cff 100%);
+  animation: flash 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .flash, .confetti { display: none; }
+}
